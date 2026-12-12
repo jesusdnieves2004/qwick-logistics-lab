@@ -1,0 +1,69 @@
+{
+  "_index": "wazuh-alerts-4.x-2026.12.01",
+  "_id": "UG2mM6IBK1n_jVUrM4Sj",
+  "_score": null,
+  "_source": {
+    "input": {
+      "type": "log"
+    },
+    "agent": {
+      "ip": "192.168.10.121",
+      "name": "MOZOS-ALMACEN",
+      "id": "004"
+    },
+    "manager": {
+      "name": "srv-siem"
+    },
+    "data": {
+      "win": {
+        "eventdata": {
+          "data": "2026-12-02T22:06:31Z, RulesEngine"
+        },
+        "system": {
+          "eventID": "16384",
+          "eventSourceName": "Software Protection Platform Service",
+          "keywords": "0x80000000000000",
+          "providerGuid": "{E23B33B0-C8C9-472C-A5F9-F2BDFEA0F156}",
+          "level": "4",
+          "channel": "Application",
+          "opcode": "0",
+          "message": "\"El servicio de protección de software se programó correctamente para reiniciarse a las 2026-12-02T22:06:31Z. Motivo: RulesEngine.\"",
+          "version": "0",
+          "systemTime": "2026-12-01T22:07:31.2713455Z",
+          "eventRecordID": "960",
+          "threadID": "0",
+          "computer": "Mozos-almacen.qwicklogistics.local",
+          "task": "0",
+          "processID": "0",
+          "severityValue": "INFORMATION",
+          "providerName": "Microsoft-Windows-Security-SPP"
+        }
+      }
+    },
+    "rule": {
+      "firedtimes": 1,
+      "mail": false,
+      "level": 3,
+      "description": "Software protection service scheduled successfully.",
+      "groups": [
+        "windows",
+        "windows_application"
+      ],
+      "id": "60642"
+    },
+    "location": "EventChannel",
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "id": "1796162851.9129981",
+    "timestamp": "2026-12-01T22:07:31.334+0000"
+  },
+  "fields": {
+    "timestamp": [
+      "2026-12-01T22:07:31.334Z"
+    ]
+  },
+  "sort": [
+    1796162851334
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "_index": "wazuh-alerts-4.x-2026.12.01",
+  "_id": "6G26M6IBK1n_jVUrg4RY",
+  "_score": null,
+  "_source": {
+    "input": {
+      "type": "log"
+    },
+    "agent": {
+      "ip": "192.168.10.10",
+      "name": "SRV-DC01",
+      "id": "001"
+    },
+    "manager": {
+      "name": "srv-siem"
+    },
+    "data": {
+      "win": {
+        "eventdata": {
+          "subjectLogonId": "0x3e7",
+          "subjectDomainName": "QWICK",
+          "authenticationPackageName": "Negotiate",
+          "workstationName": "SRV-DC01",
+          "subStatus": "0x0",
+          "logonProcessName": "Advapi",
+          "targetUserName": "encargado.soporte",
+          "keyLength": "0",
+          "subjectUserSid": "S-1-5-18",
+          "processId": "0xc24",
+          "processName": "C:\\\\Windows\\\\System32\\\\svchost.exe",
+          "failureReason": "%%2308",
+          "targetDomainName": "QWICK",
+          "targetUserSid": "S-1-0-0",
+          "logonType": "2",
+          "subjectUserName": "SRV-DC01$",
+          "status": "0xc000015b"
+        },
+        "system": {
+          "eventID": "4625",
+          "keywords": "0x8010000000000000",
+          "providerGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+          "level": "0",
+          "channel": "Security",
+          "opcode": "0",
+          "message": "\"Error de una cuenta al iniciar sesión.\r\n\r\nSujeto:\r\n\tId. de seguridad:\t\tS-1-5-18\r\n\tNombre de cuenta:\t\tSRV-DC01$\r\n\tDominio de cuenta:\t\tQWICK\r\n\tId. de inicio de sesión:\t\t0x3E7\r\n\r\nTipo de inicio de sesión:\t\t\t2\r\n\r\nCuenta con error de inicio de sesión: \r\n\tId. de seguridad:\t\tS-1-0-0\r\n\tNombre de cuenta:\t\tencargado.soporte\r\n\tDominio de cuenta:\t\tQWICK\r\n\r\nInformación de error:\r\n\tMotivo del error:\t\tNo se concedió al usuario el tipo de inicio de sesión solicitado en este  equipo.\r\n\tEstado:\t\t\t0xC000015B\r\n\tSubestado:\t\t0x0\r\n\r\nInformación de proceso:\r\n\tId. de proceso del autor de la llamada:\t0xc24\r\n\tNombre de proceso del autor de la llamada:\tC:\\Windows\\System32\\svchost.exe\r\n\r\nInformación de red:\r\n\tNombre de estación de trabajo:\tSRV-DC01\r\n\tDirección de red de origen:\t-\r\n\tPuerto de origen:\t\t-\r\n\r\nInformación de autenticación detallada:\r\n\tProceso de inicio de sesión:\t\tAdvapi  \r\n\tPaquete de autenticación:\tNegotiate\r\n\tServicios transitados:\t-\r\n\tNombre de paquete (solo NTLM):\t-\r\n\tLongitud de clave:\t0\r\n\r\nEste evento se genera cuando se produce un error en una solicitud de inicio de sesión. Lo genera el equipo al que se intentó tener acceso.\r\n\r\nLos campos de sujeto indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.\r\n\r\nEl campo Tipo de inicio de sesión indica la clase de inicio de sesión que se solicitó. Los tipos más comunes son 2 (interactivo) y 3 (red).\r\n\r\nLos campos Información de proceso indican la cuenta y el proceso en el sistema que solicitó el inicio de sesión.\r\n\r\nLos campos Información de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.\r\n\r\nLos campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.\r\n\t- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.\r\n\t- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.\r\n\t- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.\"",
+          "version": "0",
+          "systemTime": "2026-12-01T22:29:46.5400051Z",
+          "eventRecordID": "86136",
+          "threadID": "1608",
+          "computer": "SRV-DC01.qwicklogistics.local",
+          "task": "12544",
+          "processID": "1008",
+          "severityValue": "AUDIT_FAILURE",
+          "providerName": "Microsoft-Windows-Security-Auditing"
+        }
+      }
+    },
+    "rule": {
+      "mail": false,
+      "level": 5,
+      "pci_dss": [
+        "10.2.4",
+        "10.2.5"
+      ],
+      "hipaa": [
+        "164.312.b"
+      ],
+      "tsc": [
+        "CC6.1",
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ],
+      "description": "Logon Failure - Unknown user or bad password",
+      "groups": [
+        "windows",
+        "windows_security",
+        "authentication_failed"
+      ],
+      "nist_800_53": [
+        "AU.14",
+        "AC.7"
+      ],
+      "gdpr": [
+        "IV_35.7.d",
+        "IV_32.2"
+      ],
+      "firedtimes": 4,
+      "mitre": {
+        "technique": [
+          "Account Access Removal"
+        ],
+        "id": [
+          "T1531"
+        ],
+        "tactic": [
+          "Impact"
+        ]
+      },
+      "id": "60122",
+      "gpg13": [
+        "7.1"
+      ]
+    },
+    "location": "EventChannel",
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "id": "1796164187.9793525",
+    "timestamp": "2026-12-01T22:29:47.569+0000"
+  },
+  "fields": {
+    "timestamp": [
+      "2026-12-01T22:29:47.569Z"
+    ]
+  },
+  "sort": [
+    1796164187569
+  ]
+}

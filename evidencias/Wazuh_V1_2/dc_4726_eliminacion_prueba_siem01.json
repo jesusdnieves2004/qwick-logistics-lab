@@ -1,0 +1,117 @@
+{
+  "_index": "wazuh-alerts-4.x-2026.11.19",
+  "_id": "HyBA9KEBHrz02LZOTdiE",
+  "_score": null,
+  "_source": {
+    "input": {
+      "type": "log"
+    },
+    "agent": {
+      "ip": "192.168.10.10",
+      "name": "SRV-DC01",
+      "id": "001"
+    },
+    "manager": {
+      "name": "srv-siem"
+    },
+    "data": {
+      "win": {
+        "eventdata": {
+          "subjectLogonId": "0x3675e",
+          "targetUserName": "prueba.siem01",
+          "subjectUserSid": "S-1-5-21-541486177-3250865046-3852233636-500",
+          "subjectDomainName": "QWICK",
+          "targetDomainName": "QWICK",
+          "targetSid": "S-1-5-21-541486177-3250865046-3852233636-1144",
+          "subjectUserName": "Administrador"
+        },
+        "system": {
+          "eventID": "4726",
+          "keywords": "0x8020000000000000",
+          "providerGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+          "level": "0",
+          "channel": "Security",
+          "opcode": "0",
+          "message": "\"Se eliminó una cuenta de usuario.\r\n\r\nSujeto:\r\n\tId. de seguridad:\t\tS-1-5-21-541486177-3250865046-3852233636-500\r\n\tNombre de cuenta:\t\tAdministrador\r\n\tDominio de cuenta:\t\tQWICK\r\n\tId. de inicio de sesión:\t\t0x3675E\r\n\r\nCuenta de destino:\r\n\tId. de seguridad:\t\tS-1-5-21-541486177-3250865046-3852233636-1144\r\n\tNombre de cuenta:\t\tprueba.siem01\r\n\tDominio de cuenta:\t\tQWICK\r\n\r\nInformación adicional:\r\n\tPrivilegios\t-\"",
+          "version": "0",
+          "systemTime": "2026-11-19T14:40:05.6370467Z",
+          "eventRecordID": "50709",
+          "threadID": "3156",
+          "computer": "SRV-DC01.qwicklogistics.local",
+          "task": "13824",
+          "processID": "972",
+          "severityValue": "AUDIT_SUCCESS",
+          "providerName": "Microsoft-Windows-Security-Auditing"
+        }
+      }
+    },
+    "rule": {
+      "mail": false,
+      "level": 8,
+      "pci_dss": [
+        "8.1.2",
+        "10.2.5"
+      ],
+      "hipaa": [
+        "164.312.a.2.I",
+        "164.312.a.2.II",
+        "164.312.b"
+      ],
+      "tsc": [
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ],
+      "description": "User account disabled or deleted",
+      "groups": [
+        "windows",
+        "windows_security",
+        "adduser",
+        "account_changed"
+      ],
+      "nist_800_53": [
+        "AC.2",
+        "IA.4",
+        "AU.14",
+        "AC.7"
+      ],
+      "gdpr": [
+        "IV_35.7.d",
+        "IV_32.2"
+      ],
+      "firedtimes": 1,
+      "mitre": {
+        "technique": [
+          "Account Manipulation",
+          "Account Access Removal"
+        ],
+        "id": [
+          "T1098",
+          "T1531"
+        ],
+        "tactic": [
+          "Persistence",
+          "Impact"
+        ]
+      },
+      "id": "60111",
+      "gpg13": [
+        "7.10"
+      ]
+    },
+    "location": "EventChannel",
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "id": "1795099206.3557650",
+    "timestamp": "2026-11-19T14:40:06.734+0000"
+  },
+  "fields": {
+    "timestamp": [
+      "2026-11-19T14:40:06.734Z"
+    ]
+  },
+  "sort": [
+    1795099206734
+  ]
+}

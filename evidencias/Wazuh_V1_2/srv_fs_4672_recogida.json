@@ -1,0 +1,84 @@
+{
+  "_index": "wazuh-alerts-4.x-2026.12.01",
+  "_id": "GW2iM6IBK1n_jVUroYR8",
+  "_score": null,
+  "_source": {
+    "input": {
+      "type": "log"
+    },
+    "agent": {
+      "ip": "192.168.10.20",
+      "name": "SRV-FS",
+      "id": "003"
+    },
+    "manager": {
+      "name": "srv-siem"
+    },
+    "data": {
+      "win": {
+        "eventdata": {
+          "subjectLogonId": "0x5bd58",
+          "subjectUserSid": "S-1-5-21-541486177-3250865046-3852233636-500",
+          "subjectDomainName": "QWICK",
+          "privilegeList": "SeSecurityPrivilege     SeTakeOwnershipPrivilege     SeLoadDriverPrivilege     SeBackupPrivilege     SeRestorePrivilege     SeDebugPrivilege     SeSystemEnvironmentPrivilege     SeImpersonatePrivilege     SeDelegateSessionUserImpersonatePrivilege",
+          "subjectUserName": "Administrador"
+        },
+        "system": {
+          "eventID": "4672",
+          "keywords": "0x8020000000000000",
+          "providerGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+          "level": "0",
+          "channel": "Security",
+          "opcode": "0",
+          "message": "\"Se asignaron privilegios especiales a un nuevo inicio de sesión.\r\n\r\nSujeto:\r\n\tId. de seguridad:\t\tS-1-5-21-541486177-3250865046-3852233636-500\r\n\tNombre de cuenta:\t\tAdministrador\r\n\tDominio de cuenta:\t\tQWICK\r\n\tId. de inicio de sesión:\t\t0x5BD58\r\n\r\nPrivilegios:\t\tSeSecurityPrivilege\r\n\t\t\tSeTakeOwnershipPrivilege\r\n\t\t\tSeLoadDriverPrivilege\r\n\t\t\tSeBackupPrivilege\r\n\t\t\tSeRestorePrivilege\r\n\t\t\tSeDebugPrivilege\r\n\t\t\tSeSystemEnvironmentPrivilege\r\n\t\t\tSeImpersonatePrivilege\r\n\t\t\tSeDelegateSessionUserImpersonatePrivilege\"",
+          "version": "0",
+          "systemTime": "2026-12-01T22:03:37.4128764Z",
+          "eventRecordID": "2358",
+          "threadID": "660",
+          "computer": "SRV-FS.qwicklogistics.local",
+          "task": "12548",
+          "processID": "956",
+          "severityValue": "AUDIT_SUCCESS",
+          "providerName": "Microsoft-Windows-Security-Auditing"
+        }
+      }
+    },
+    "rule": {
+      "firedtimes": 1,
+      "mail": false,
+      "level": 3,
+      "description": "Special privileges assigned to new logon.",
+      "groups": [
+        "windows",
+        " WEF"
+      ],
+      "mitre": {
+        "technique": [
+          "Domain Policy Modification"
+        ],
+        "id": [
+          "T1484"
+        ],
+        "tactic": [
+          "Defense Evasion",
+          "Privilege Escalation"
+        ]
+      },
+      "id": "67028"
+    },
+    "location": "EventChannel",
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "id": "1796162618.8907501",
+    "timestamp": "2026-12-01T22:03:38.703+0000"
+  },
+  "fields": {
+    "timestamp": [
+      "2026-12-01T22:03:38.703Z"
+    ]
+  },
+  "sort": [
+    1796162618703
+  ]
+}

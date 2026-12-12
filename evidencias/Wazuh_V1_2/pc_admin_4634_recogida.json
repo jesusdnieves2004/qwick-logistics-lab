@@ -1,0 +1,90 @@
+{
+  "_index": "wazuh-alerts-4.x-2026.12.01",
+  "_id": "jG2SM6IBK1n_jVUr_YMt",
+  "_score": null,
+  "_source": {
+    "input": {
+      "type": "log"
+    },
+    "agent": {
+      "ip": "192.168.10.103",
+      "name": "PC-Admin-01",
+      "id": "002"
+    },
+    "manager": {
+      "name": "srv-siem"
+    },
+    "data": {
+      "win": {
+        "eventdata": {
+          "targetLogonId": "0x10c192b",
+          "targetUserName": "PC-ADMIN-01$",
+          "targetDomainName": "QWICK",
+          "targetUserSid": "S-1-5-18",
+          "logonType": "3"
+        },
+        "system": {
+          "eventID": "4634",
+          "keywords": "0x8020000000000000",
+          "providerGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+          "level": "0",
+          "channel": "Security",
+          "opcode": "0",
+          "message": "\"Se cerró sesión en una cuenta.\r\n\r\nSujeto:\r\n\tId. de seguridad:\t\tS-1-5-18\r\n\tNombre de cuenta:\t\tPC-ADMIN-01$\r\n\tDominio de cuenta:\t\tQWICK\r\n\tId. de inicio de sesión:\t\t0x10C192B\r\n\r\nTipo de inicio de sesión:\t\t\t3\r\n\r\nEste evento se genera cuando se destruye una sesión de inicio. Puede estar correlacionado de manera positiva con un evento de inicio de sesión mediante el valor Id. de inicio de sesión. Los id. de inicio de sesión solo son únicos entre reinicios en el mismo equipo.\"",
+          "version": "0",
+          "systemTime": "2026-12-01T21:46:31.1284795Z",
+          "eventRecordID": "69395",
+          "threadID": "10188",
+          "computer": "PC-Admin-01.qwicklogistics.local",
+          "task": "12545",
+          "processID": "1180",
+          "severityValue": "AUDIT_SUCCESS",
+          "providerName": "Microsoft-Windows-Security-Auditing"
+        }
+      }
+    },
+    "rule": {
+      "firedtimes": 137,
+      "mail": false,
+      "level": 3,
+      "pci_dss": [
+        "10.2.5"
+      ],
+      "hipaa": [
+        "164.312.b"
+      ],
+      "tsc": [
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ],
+      "description": "Windows User Logoff",
+      "groups": [
+        "windows",
+        "windows_security"
+      ],
+      "id": "60137",
+      "nist_800_53": [
+        "AU.14",
+        "AC.7"
+      ],
+      "gdpr": [
+        "IV_32.2"
+      ]
+    },
+    "location": "EventChannel",
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "id": "1796161591.8340241",
+    "timestamp": "2026-12-01T21:46:31.883+0000"
+  },
+  "fields": {
+    "timestamp": [
+      "2026-12-01T21:46:31.883Z"
+    ]
+  },
+  "sort": [
+    1796161591883
+  ]
+}

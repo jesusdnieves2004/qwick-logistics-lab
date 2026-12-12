@@ -1,0 +1,122 @@
+{
+  "_index": "wazuh-alerts-4.x-2026.11.19",
+  "_id": "CSA99KEBHrz02LZOzNjV",
+  "_score": null,
+  "_source": {
+    "input": {
+      "type": "log"
+    },
+    "agent": {
+      "ip": "192.168.10.10",
+      "name": "SRV-DC01",
+      "id": "001"
+    },
+    "manager": {
+      "name": "srv-siem"
+    },
+    "data": {
+      "win": {
+        "eventdata": {
+          "subjectLogonId": "0x3675e",
+          "passwordLastSet": "%%1794",
+          "subjectDomainName": "QWICK",
+          "accountExpires": "%%1794",
+          "samAccountName": "prueba.siem01",
+          "targetUserName": "prueba.siem01",
+          "subjectUserSid": "S-1-5-21-541486177-3250865046-3852233636-500",
+          "primaryGroupId": "513",
+          "logonHours": "%%1793",
+          "targetDomainName": "QWICK",
+          "oldUacValue": "0x0",
+          "newUacValue": "0x11",
+          "targetSid": "S-1-5-21-541486177-3250865046-3852233636-1144",
+          "userAccountControl": "    %%2080    %%2084",
+          "subjectUserName": "Administrador"
+        },
+        "system": {
+          "eventID": "4720",
+          "keywords": "0x8020000000000000",
+          "providerGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+          "level": "0",
+          "channel": "Security",
+          "opcode": "0",
+          "message": "\"Se creó una cuenta de usuario.\r\n\r\nSujeto:\r\n\tId. de seguridad:\t\tS-1-5-21-541486177-3250865046-3852233636-500\r\n\tNombre de cuenta:\t\tAdministrador\r\n\tDominio de cuenta:\t\tQWICK\r\n\tId. de inicio de sesión:\t\t0x3675E\r\n\r\nNueva cuenta:\r\n\tId. de seguridad:\t\tS-1-5-21-541486177-3250865046-3852233636-1144\r\n\tNombre de cuenta:\t\tprueba.siem01\r\n\tDominio de cuenta:\t\tQWICK\r\n\r\nAtributos:\r\n\tNombre de cuenta SAM:\tprueba.siem01\r\n\tNombre para mostrar:\t\t-\r\n\tNombre principal de usuario:\t-\r\n\tDirectorio principal:\t\t-\r\n\tUnidad principal:\t\t-\r\n\tRuta de acceso de script:\t\t-\r\n\tRuta de acceso de perfil:\t\t-\r\n\tEstaciones de trabajo de usuario:\t-\r\n\tÚltima contraseña establecida:\t<nunca>\r\n\tExpiración de cuenta:\t\t<nunca>\r\n\tId. de grupo primario:\t513\r\n\tSe permite delegación a:\t-\r\n\tValor de UAC anterior:\t\t0x0\r\n\tNuevo valor de UAC:\t\t0x11\r\n\tControl de cuentas de usuario:\t\r\n\t\tCuenta deshabilitada\r\n\t\t\"Cuenta normal\" - Habilitado\r\n\tParámetros de usuario:\t-\r\n\tHistorial de SID:\t\t-\r\n\tHoras de inicio de sesión:\t\t<valor no establecido>\r\n\r\nInformación adicional:\r\n\tPrivilegios\t\t-\"",
+          "version": "0",
+          "systemTime": "2026-11-19T14:37:30.3970974Z",
+          "eventRecordID": "50678",
+          "threadID": "3064",
+          "computer": "SRV-DC01.qwicklogistics.local",
+          "task": "13824",
+          "processID": "972",
+          "severityValue": "AUDIT_SUCCESS",
+          "providerName": "Microsoft-Windows-Security-Auditing"
+        }
+      }
+    },
+    "rule": {
+      "mail": false,
+      "level": 8,
+      "pci_dss": [
+        "8.1.2",
+        "10.2.5"
+      ],
+      "hipaa": [
+        "164.312.a.2.I",
+        "164.312.a.2.II",
+        "164.312.b"
+      ],
+      "tsc": [
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ],
+      "description": "User account enabled or created",
+      "groups": [
+        "windows",
+        "windows_security",
+        "adduser",
+        "account_changed"
+      ],
+      "nist_800_53": [
+        "AC.2",
+        "IA.4",
+        "AU.14",
+        "AC.7"
+      ],
+      "gdpr": [
+        "IV_35.7.d",
+        "IV_32.2"
+      ],
+      "firedtimes": 1,
+      "mitre": {
+        "technique": [
+          "Account Manipulation"
+        ],
+        "id": [
+          "T1098"
+        ],
+        "tactic": [
+          "Persistence"
+        ]
+      },
+      "id": "60109",
+      "gpg13": [
+        "7.10"
+      ]
+    },
+    "location": "EventChannel",
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "id": "1795099051.3455215",
+    "timestamp": "2026-11-19T14:37:31.464+0000"
+  },
+  "fields": {
+    "timestamp": [
+      "2026-11-19T14:37:31.464Z"
+    ]
+  },
+  "sort": [
+    1795099051464
+  ]
+}
